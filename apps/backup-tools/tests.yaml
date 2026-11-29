@@ -1,0 +1,28 @@
+---
+schemaVersion: "2.0.0"
+fileExistenceTests:
+  - name: pg_dump
+    path: /usr/bin/pg_dump
+    shouldExist: true
+  - name: pg_restore
+    path: /usr/bin/pg_restore
+    shouldExist: true
+  - name: mongodump
+    path: /usr/bin/mongodump
+    shouldExist: true
+  - name: mongorestore
+    path: /usr/bin/mongorestore
+    shouldExist: true
+  - name: age
+    path: /usr/bin/age
+    shouldExist: true
+  - name: bash
+    path: /bin/bash
+    shouldExist: true
+commandTests:
+  - name: tools report versions and run unprivileged
+    # container-structure-test runs as the image USER (nobody), so this also
+    # proves the uid the CronJobs run under can execute all three.
+    command: /bin/bash
+    args: ["-c", "set -o pipefail; pg_dump --version && mongodump --version | head -1 && age --version && echo OK"]
+    expectedOutput: ["OK"]
