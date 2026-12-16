@@ -1,4 +1,4 @@
-ARG VERSION=2.338.2
+ARG VERSION=2.339.1
 FROM ghcr.io/actions/actions-runner:${VERSION}
 ARG TARGETARCH
 
